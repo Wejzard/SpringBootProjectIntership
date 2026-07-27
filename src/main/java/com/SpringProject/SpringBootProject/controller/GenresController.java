@@ -33,7 +33,6 @@ public class GenresController {
     public Genres updateGenres(@Valid @RequestBody Genres genres, @PathVariable (value = "id") long genresId){
         Genres existingGenres = this.genresRepository.findById(genresId)
                 .orElseThrow(()-> new ResourceNotFoundException("Genre with this Id NOT FOUND!" + genresId));
-        existingGenres.setBookGenres(existingGenres.getBookGenres());
         existingGenres.setName(existingGenres.getName());
         return this.genresRepository.save(existingGenres);
     }

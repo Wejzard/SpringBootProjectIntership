@@ -36,7 +36,6 @@ public class LanguagesController {
         Languages existingLanguage = this.languagesRepository.findById(languageId)
                 .orElseThrow(()-> new ResourceNotFoundException("Language with this Id NOT FOUND" + languageId));
         existingLanguage.setName(existingLanguage.getName());
-        existingLanguage.setBook_Languages(existingLanguage.getBook_Languages());
         return this.languagesRepository.save(existingLanguage);
     }
     @DeleteMapping("/{id}")

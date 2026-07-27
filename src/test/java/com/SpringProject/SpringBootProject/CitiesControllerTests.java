@@ -57,7 +57,7 @@ public class CitiesControllerTests {
 
     }
     @Test
-    public void testCityByIdNotFound(){
+    public void testFindCityByIdNotFound(){
         Cities city = new Cities("London", null, null, null);
 
         when(citiesRepository.findById(any())).thenReturn(Optional.empty());

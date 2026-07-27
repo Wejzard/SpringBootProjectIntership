@@ -11,8 +11,8 @@ import jakarta.validation.constraints.Size;
 @Table(name = "Reports")
 public class Reports {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long reports_id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long reports_id;
     @ManyToOne
     @JoinColumn(name = "books_id")
     private Books book;

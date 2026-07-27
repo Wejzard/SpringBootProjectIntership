@@ -11,8 +11,8 @@ import java.util.Set;
 @Table(name = "Genres")
 public class Genres {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long genres_id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long genres_id;
     @NotBlank
     @Size(min = 3, max = 30, message = "genres must contain minimum 3 and maximum 30 characters!")
     @Column(name = "name")

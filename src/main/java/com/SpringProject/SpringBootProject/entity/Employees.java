@@ -10,8 +10,8 @@ import javax.print.attribute.standard.MediaSize;
 @Table(name = "Employees")
 public class Employees {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long employees_id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long employees_id;
     @NotBlank
     @Size(min = 3, max = 15, message = "Name must contain min 3 and max 15 characters!")
     @Column(name = "name")

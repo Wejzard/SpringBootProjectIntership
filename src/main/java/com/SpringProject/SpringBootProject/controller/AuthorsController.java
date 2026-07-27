@@ -19,8 +19,7 @@ public class AuthorsController {
 
     //GET ALL
     @GetMapping
-    public Page<Authors> findAllAuthors(Pageable pageable){
-        return this.authorsRepository.findAll(pageable);
+    public Page<Authors> findAllAuthors(Pageable pageable){return this.authorsRepository.findAll(pageable);
     }
 
     @GetMapping("/{id}")
@@ -37,11 +36,10 @@ public class AuthorsController {
     public Authors updateAuthor(@Valid @RequestBody Authors author, @PathVariable ( value = "id") long authorId){
         Authors existingAuthor = this.authorsRepository.findById(authorId)
                 .orElseThrow(()-> new ResourceNotFoundException("Author with this Id NOT FOUND!" + authorId));
-        existingAuthor.setName(existingAuthor.getName());
-        existingAuthor.setSurname(existingAuthor.getSurname());
-        existingAuthor.setBook_Authors(existingAuthor.getBook_Authors());
-        existingAuthor.setBirth(existingAuthor.getBirth());
-        existingAuthor.setCity(existingAuthor.getCity());
+        existingAuthor.setName(author.getName());
+        existingAuthor.setSurname(author.getSurname());
+        existingAuthor.setBirth(author.getBirth());
+        existingAuthor.setCity(author.getCity());
         return this.authorsRepository.save(existingAuthor);
     }
     @DeleteMapping("/{id}")

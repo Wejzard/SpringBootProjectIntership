@@ -11,8 +11,8 @@ import java.util.Set;
 @Table(name = "Orders")
 public class Orders {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long orders_id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long orders_id;
     @ManyToOne
     @JoinColumn(name = "users_id")
     private User user;

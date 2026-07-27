@@ -36,12 +36,9 @@ public class BooksController {
         Books existingBook = this.booksRepository.findById(bookId)
                 .orElseThrow(()-> new ResourceNotFoundException("Book with this Id NOT FOUND!" + bookId));
         existingBook.setName(existingBook.getName());
-        existingBook.setBook_Authors(existingBook.getBook_Authors());
-        existingBook.setBook_Genres(existingBook.getBook_Genres());
-        existingBook.setBook_Languages(existingBook.getBook_Languages());
+
         existingBook.setAvailability(existingBook.isAvailability());
         existingBook.setIsbn(existingBook.getIsbn());
-        existingBook.setItems_Per_Orders(existingBook.getItems_Per_Orders());
         existingBook.setReports(existingBook.getReports());
         existingBook.setPublishing_year(existingBook.getPublishing_year());
         existingBook.setPrice(existingBook.getPrice());

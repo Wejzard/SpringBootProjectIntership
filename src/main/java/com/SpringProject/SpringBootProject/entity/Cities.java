@@ -11,9 +11,9 @@ public class Cities {
 
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @JsonProperty("Id")
-    private long cities_id;
+    private Long cities_id;
     @NotNull
     @Size(min = 3, message = "Minimum characters are 3!")
     @Column(name = "name")

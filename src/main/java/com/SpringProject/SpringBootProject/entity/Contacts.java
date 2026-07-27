@@ -10,8 +10,8 @@ import org.jetbrains.annotations.NotNull;
 public class Contacts {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long contacts_id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long contacts_id;
     @OneToOne(mappedBy = "contact")
     private User user;
     @OneToOne(mappedBy = "contact")
@@ -19,7 +19,7 @@ public class Contacts {
     @NotNull
     @Size(min = 9, message = "number should have at least 9 numbers!")
     @Column(name = "telephone")
-    private long telephone;
+    private String telephone;
     @Email
     @Column(name="email")
     private String email;
@@ -27,7 +27,7 @@ public class Contacts {
 
     }
 
-    public Contacts(User user, Employees employee, long telephone, String email) {
+    public Contacts(User user, Employees employee, String telephone, String email) {
         this.user = user;
         this.employee = employee;
         this.telephone = telephone;
@@ -50,11 +50,11 @@ public class Contacts {
         this.employee = employee;
     }
 
-    public long getTelephone() {
+    public String getTelephone() {
         return telephone;
     }
 
-    public void setTelephone(long telephone) {
+    public void setTelephone(String telephone) {
         this.telephone = telephone;
     }
 

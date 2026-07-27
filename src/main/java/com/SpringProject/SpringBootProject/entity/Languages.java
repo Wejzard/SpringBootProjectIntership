@@ -11,8 +11,8 @@ import java.util.Set;
 @Table(name = "Languages")
 public class Languages {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long languages_id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long languages_id;
     @NotBlank
     @Size(min = 2, max = 30, message = "Language name should contain minimum 2 and maximum 30 characters !")
     @Column(name = "name")

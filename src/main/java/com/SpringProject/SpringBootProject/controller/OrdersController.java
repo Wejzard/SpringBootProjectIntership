@@ -38,7 +38,7 @@ public class OrdersController {
         Orders existingUser = this.ordersRepository.findById(orderId)
                 .orElseThrow(()-> new ResourceNotFoundException("Order with this Id NOT FOUND" + orderId));
         existingUser.setUser(existingUser.getUser());
-        existingUser.setOrder(existingUser.getOrder());
+        existingUser.setBooks(existingUser.getBooks());
         existingUser.setPayment(existingUser.getPayment());
         existingUser.setTotal_price(existingUser.getTotal_price());
         existingUser.setTotal_quantity(existingUser.getTotal_quantity());

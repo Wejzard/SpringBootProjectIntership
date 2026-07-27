@@ -12,8 +12,8 @@ import java.util.Set;
 public class Authors {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long authors_id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long authors_id;
     @NotBlank
     @Size(min = 3, max = 15, message = "Name must contain more than three characters and less than 16 characters!")
     @Column(name = "name")
@@ -45,7 +45,9 @@ public class Authors {
         this.city = city;
         this.books = books;
     }
-
+    public long getAuthors_id() {
+        return authors_id;
+    }
     public String getName() {
         return name;
     }

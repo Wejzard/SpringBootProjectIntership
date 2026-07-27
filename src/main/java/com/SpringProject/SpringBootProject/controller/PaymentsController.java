@@ -43,7 +43,7 @@ public class PaymentsController {
         existingPayment.setAmount(existingPayment.getAmount());
         existingPayment.setOrder(existingPayment.getOrder());
         existingPayment.setUser(existingPayment.getUser());
-        existingPayment.setUsers_id(existingPayment.getUsers_id());
+      //  existingPayment.setUsers_id(existingPayment.getUsers_id());
         return this.paymentsRepository.save(existingPayment);
     }
     @DeleteMapping("/{id}")

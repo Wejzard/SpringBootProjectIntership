@@ -35,10 +35,10 @@ public class ContactsController {
     public Contacts updateContact(@Valid @RequestBody Contacts contact, @PathVariable(value  ="id") long contactId){
         Contacts existingContact = this.contactsRepository.findById(contactId)
                 .orElseThrow(()-> new ResourceNotFoundException("Contact with this Id NOT FOUND!"));
-        existingContact.setUser(existingContact.getUser());
-        existingContact.setEmployee(existingContact.getEmployee());
-        existingContact.setEmail(existingContact.getEmail());
-        existingContact.setTelephone(existingContact.getTelephone());
+        existingContact.setUser(contact.getUser());
+        existingContact.setEmployee(contact.getEmployee());
+        existingContact.setEmail(contact.getEmail());
+        existingContact.setTelephone(contact.getTelephone());
         return this.contactsRepository.save(existingContact);
     }
     @DeleteMapping("/{id}")

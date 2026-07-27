@@ -10,13 +10,10 @@ import java.time.LocalDate;
 @Table(name = "Payment")
 public class Payments {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long payment_id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long payment_id;
     @OneToOne(mappedBy = "payment")
     private User user;
-
-    @OneToOne(mappedBy = "users_id")
-    private long users_id;
     @OneToOne(mappedBy = "payment")
     private Orders order;
     @Column(name = "amount")
@@ -27,9 +24,8 @@ public class Payments {
 
     }
 
-    public Payments(User user, long users_id, Orders order, int amount, LocalDate payment_date) {
+    public Payments(User user, Orders order, int amount, LocalDate payment_date) {
         this.user = user;
-        this.users_id = users_id;
         this.order = order;
         this.amount = amount;
         this.payment_date = payment_date;
@@ -41,14 +37,6 @@ public class Payments {
 
     public void setUser(User user) {
         this.user = user;
-    }
-
-    public long getUsers_id() {
-        return users_id;
-    }
-
-    public void setUsers_id(long users_id) {
-        this.users_id = users_id;
     }
 
     public Orders getOrder() {

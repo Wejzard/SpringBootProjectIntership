@@ -12,8 +12,8 @@ import java.util.Set;
 @Table(name = "User")
 public class User {
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long users_id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long users_id;
     @OneToMany(mappedBy = "user")
     private Set<Reports> report = new HashSet<>();
     @OneToMany(mappedBy = "user")
@@ -33,7 +33,7 @@ public class User {
     @JoinColumn(name = "contacts_id")
     private Contacts contact;
     @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "payment_id")
+    @JoinColumn(name = "user")
     private Payments payment;
     public User(){
 

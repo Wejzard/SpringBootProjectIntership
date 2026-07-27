@@ -15,8 +15,8 @@ public class Books {
 
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    private long books_id;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long books_id;
     @NotBlank
     @Column(name = "name")
     private String name;
@@ -74,8 +74,7 @@ public class Books {
 
     }
 
-    public Books(long books_id, String name, Set<Genres> genres, Set<Authors> authors, Set<Languages> languages, Set<Orders> orders, Set<Reports> reports, int publishing_year, int price, boolean bestseller, int isbn, int total_pages, boolean in_stock, boolean availability) {
-        this.books_id = books_id;
+    public Books(String name, Set<Genres> genres, Set<Authors> authors, Set<Languages> languages, Set<Orders> orders, Set<Reports> reports, int publishing_year, int price, boolean bestseller, int isbn, int total_pages, boolean in_stock, boolean availability) {
         this.name = name;
         this.genres = genres;
         this.authors = authors;

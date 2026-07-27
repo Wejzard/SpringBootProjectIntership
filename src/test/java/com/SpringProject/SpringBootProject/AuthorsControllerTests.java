@@ -4,6 +4,7 @@ import com.SpringProject.SpringBootProject.entity.Authors;
 import com.SpringProject.SpringBootProject.exception.ResourceNotFoundException;
 import com.SpringProject.SpringBootProject.repository.AuthorsRepository;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -38,6 +39,7 @@ public class AuthorsControllerTests {
 	}
 
 	@Test
+	@Order(1)
 	public void testFindAllAuthors() {
 		List<Authors> authorsList = new ArrayList<>();
 		authorsList.add(new Authors("John", "Doe", "01.01.1980", null, null));
@@ -51,6 +53,7 @@ public class AuthorsControllerTests {
 	}
 
 	@Test
+	@Order(2)
 	public void testFindAuthorById() {
 		Authors author = new Authors("John", "Doe", "01.01.1980", null, null);
 		when(authorsRepository.findById(anyLong())).thenReturn(Optional.of(author));
@@ -63,6 +66,7 @@ public class AuthorsControllerTests {
 	}
 
 	@Test
+	@Order(3)
 	public void testFindAuthorByIdNotFound() {
 		when(authorsRepository.findById(anyLong())).thenReturn(Optional.empty());
 
@@ -70,6 +74,7 @@ public class AuthorsControllerTests {
 	}
 
 	@Test
+	@Order(4)
 	public void testCreateAuthor() {
 		Authors author = new Authors("John", "Doe", "01.01.1980", null, null);
 		when(authorsRepository.save(any(Authors.class))).thenReturn(author);
@@ -81,6 +86,7 @@ public class AuthorsControllerTests {
 	}
 
 	@Test
+	@Order(5)
 	public void testUpdateAuthor() {
 		Authors existingAuthor = new Authors("John", "Doe", "01.01.1980", null, null);
 		when(authorsRepository.findById(anyLong())).thenReturn(Optional.of(existingAuthor));
@@ -95,6 +101,7 @@ public class AuthorsControllerTests {
 	}
 
 	@Test
+	@Order(6)
 	public void testUpdateAuthorNotFound() {
 		when(authorsRepository.findById(anyLong())).thenReturn(Optional.empty());
 
@@ -104,6 +111,7 @@ public class AuthorsControllerTests {
 	}
 
 	@Test
+	@Order(7)
 	public void testDeleteAuthor() {
 		Authors existingAuthor = new Authors("John", "Doe", "01.01.1980", null, null);
 		when(authorsRepository.findById(anyLong())).thenReturn(Optional.of(existingAuthor));
@@ -114,6 +122,7 @@ public class AuthorsControllerTests {
 	}
 
 	@Test
+	@Order(8)
 	public void testDeleteAuthorNotFound() {
 		when(authorsRepository.findById(anyLong())).thenReturn(Optional.empty());
 
